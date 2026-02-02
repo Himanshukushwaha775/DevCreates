@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devcreates | Professional Web Development & Digital Marketing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
+            --dark: #1f2937;
+            --dark-light: #374151;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --light-gray: #e5e7eb;
+            --success: #10b981;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--dark);
+        }
+
+        h2 {
+            font-size: 2.75rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-align: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-dark);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Page Container for Multi-page functionality */
+        .page-container {
+            display: none;
+        }
+        
+        .page-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .scrolled {
+            padding: 8px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover:after, .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 160px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, rgba(245, 158, 11, 0.03) 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%);
+            top: -300px;
+            right: -200px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--dark-light);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-placeholder:before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            top: -50%;
+            left: -50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-image-placeholder i {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            z-index: 1;
+        }
+
+        .hero-image-placeholder h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            z-index: 1;
+        }
+
+        .hero-image-placeholder p {
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light);
+        }
+
+        .services-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 5px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-top: 5px solid var(--primary);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2.2rem;
+        }
+
+        .service-card:nth-child(2) .service-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+        }
+
+        .service-card:nth-child(3) .service-icon {
+            background: linear-gradient(135deg, var(--success), #34d399);
+        }
+
+        /* Portfolio Section */
+        .portfolio-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background-color: white;
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .portfolio-img {
+            height: 250px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: relative;
+        }
+        
+        .portfolio-content {
+            padding: 30px;
+        }
+        
+        .portfolio-content h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .portfolio-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .portfolio-tag {
+            background-color: var(--light);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--dark);
+            font-weight: 500;
+            border: 1px solid var(--light-gray);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .stat:nth-child(2) {
+            border-bottom-color: var(--secondary);
+        }
+
+        .stat:nth-child(2) .stat-number {
+            color: var(--secondary);
+        }
+
+        .stat:nth-child(3) {
+            border-bottom-color: var(--success);
+        }
+
+        .stat:nth-child(3) .stat-number {
+            color: var(--success);
+        }
+
+        .stat:nth-child(4) {
+            border-bottom-color: var(--primary-light);
+        }
+
+        .stat:nth-child(4) .stat-number {
+            color: var(--primary-light);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            padding-right: 20px;
+        }
+
+        .contact-details {
+            margin-top: 40px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .contact-detail:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-detail i {
+            font-size: 1.5rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-detail:nth-child(2) i {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+        }
+
+        .contact-detail:nth-child(3) i {
+            background: linear-gradient(135deg, var(--success), #34d399);
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Services Page */
+        .services-hero {
+            padding-top: 160px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .services-hero h1 {
+            color: white;
+        }
+        
+        .services-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .service-detail {
+            margin-bottom: 80px;
+        }
+        
+        .service-detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .service-detail-img {
+            height: 350px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .service-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .service-feature {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+        
+        .service-feature:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Portfolio Page */
+        .portfolio-hero {
+            padding-top: 160px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .portfolio-hero h1 {
+            color: white;
+        }
+        
+        .portfolio-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .category-btn {
+            padding: 12px 28px;
+            background-color: white;
+            border: 2px solid var(--secondary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* About Page */
+        .about-hero {
+            padding-top: 160px;
+            background: linear-gradient(135deg, var(--success) 0%, #34d399 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            color: white;
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .mission-card, .vision-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .mission-card i, .vision-card i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .vision-card i {
+            color: var(--secondary);
+        }
+        
+        /* Career Page */
+        .career-hero {
+            padding-top: 160px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .career-hero h1 {
+            color: white;
+        }
+        
+        .job-openings {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .job-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .job-type {
+            background-color: var(--light);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Contact Page */
+        .contact-hero {
+            padding-top: 160px;
+            background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact-hero h1 {
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+        }
+        
+        /* Floating Action Buttons */
+        .action-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 999;
+        }
+        
+        .action-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .action-btn span {
+            position: absolute;
+            right: 75px;
+            background-color: var(--dark);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-btn:hover span {
+            opacity: 1;
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .support-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-text {
+            font-size: 0.7rem;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content, .about-content, .contact-content, .service-detail-content {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content, .about-content, .contact-content, .service-detail-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero, .services-hero, .portfolio-hero, .about-hero, .contact-hero, .career-hero {
+                padding-top: 140px;
+            }
+            
+            .hero-image-placeholder {
+                height: 400px;
+            }
+            
+            .service-detail-img {
+                height: 300px;
+                order: -1;
+            }
+            
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                box-shadow: var(--shadow);
+                transform: translateY(-150%);
+                transition: var(--transition);
+                z-index: 999;
+                gap: 25px;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .service-cards, .portfolio-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .action-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+            
+            .action-btn span {
+                right: 65px;
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .hero-image-placeholder {
+                height: 300px;
+                padding: 20px;
+            }
+            
+            .hero-image-placeholder i {
+                font-size: 3.5rem;
+            }
+            
+            .hero-image-placeholder h3 {
+                font-size: 1.5rem;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Action Buttons -->
+    <div class="action-buttons">
+        <a href="https://wa.me/917706812180?text=Hello%20Devcreates%2C%20I%20would%20like%20to%20discuss%20a%20project" target="_blank" class="action-btn whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+            <span class="btn-text">Chat</span>
+            <span>Chat on WhatsApp</span>
+        </a>
+        <a href="tel:+917706812180" class="action-btn support-btn">
+            <i class="fas fa-phone-alt"></i>
+            <span class="btn-text">Call</span>
+            <span>Call Support</span>
+        </a>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" data-page="home">
+                    <div class="logo-icon"><img src="https://media.licdn.com/dms/image/v2/D4E03AQE9DSF8UDFGSA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1677444745676?e=1771459200&v=beta&t=vAezXC-okZmdgg4HO74ZBLzXnUGsgqbGyPtnnMhAJvo" style="height: 100%; border-radius: 10px;"></img></div>
+                    <span>Devcreates</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#" data-page="home" class="active">Home</a></li>
+                    <li><a href="#" data-page="services">Services</a></li>
+                    <li><a href="#" data-page="portfolio">Portfolio</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="career">Careers</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-container active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Transform Your Digital Presence with Professional Solutions</h1>
+                        <p>Devcreates specializes in creating high-performance websites, mobile applications, and digital marketing strategies that drive real business results. Partner with us to elevate your brand in the digital landscape.</p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn" data-page="contact">
+                                <i class="fas fa-paper-plane"></i> Start a Project
+                            </a>
+                            <a href="#" class="btn btn-secondary" data-page="portfolio">
+                                <i class="fas fa-eye"></i> View Our Work
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-image-placeholder">
+                            <i class="fas fa-laptop-code"></i>
+                            <h3>Digital Excellence</h3>
+                            <p>Websites | Apps | Marketing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <div class="container">
+                <h2>Our Core Services</h2>
+                <div class="services-intro">
+                    <p>We offer comprehensive digital solutions tailored to your business needs. From development to marketing, we've got you covered.</p>
+                </div>
+                <div class="service-cards">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Web Development</h3>
+                        <p>Custom, responsive websites built with the latest technologies. We create fast, secure, and scalable solutions that deliver exceptional user experiences.</p>
+                        <a href="#" class="btn btn-outline" data-page="services">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>App Development</h3>
+                        <p>Native and cross-platform mobile applications for iOS and Android. We build intuitive apps that engage users and drive business growth.</p>
+                        <a href="#" class="btn btn-outline" data-page="services">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Digital Marketing</h3>
+                        <p>Strategic Meta and Google Ads campaigns that target your ideal audience. We optimize for conversions and maximize your return on investment.</p>
+                        <a href="#" class="btn btn-outline" data-page="services">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <div class="portfolio-items">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, var(--primary), var(--primary-light));">
+                            <i class="fas fa-shopping-cart" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>E-commerce Platform</h3>
+                            <p>A comprehensive online shopping platform with advanced filtering, secure payment integration, and inventory management system.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">E-commerce</span>
+                                <span class="portfolio-tag">Web Development</span>
+                                <span class="portfolio-tag">Payment Gateway</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));">
+                            <i class="fas fa-dumbbell" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Fitness Tracking App</h3>
+                            <p>Mobile application for workout planning, progress tracking, and nutrition management with social sharing features.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Mobile App</span>
+                                <span class="portfolio-tag">Health & Fitness</span>
+                                <span class="portfolio-tag">User Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, var(--success), #34d399);">
+                            <i class="fas fa-chart-line" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Digital Marketing Campaign</h3>
+                            <p>Meta and Google Ads strategy that increased client leads by 300% and reduced cost-per-acquisition by 40%.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Digital Marketing</span>
+                                <span class="portfolio-tag">Meta Ads</span>
+                                <span class="portfolio-tag">Google Ads</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <h2>Why Choose Devcreates</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Your Trusted Digital Partner</h3>
+                        <p>With years of experience in the digital industry, we've helped businesses of all sizes transform their online presence and achieve measurable results.</p>
+                        <p>Our approach combines technical expertise with creative thinking to deliver solutions that not only look great but also perform exceptionally well.</p>
+                        <a href="#" class="btn" data-page="about">More About Us</a>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">150+</div>
+                            <p>Projects Delivered</p>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">98%</div>
+                            <p>Client Satisfaction</p>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5+</div>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">24/7</div>
+                            <p>Support Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services-page" class="page-container">
+        <section class="services-hero">
+            <div class="container">
+                <h1>Our Services</h1>
+                <p>Comprehensive digital solutions designed to propel your business forward in today's competitive landscape.</p>
+            </div>
+        </section>
+        
+        <section class="services-detail">
+            <div class="container">
+                <div class="service-detail">
+                    <h2>Website Development</h2>
+                    <div class="service-detail-content">
+                        <div class="service-detail-img" style="background: linear-gradient(135deg, var(--primary), var(--primary-light));">
+                            <i class="fas fa-laptop-code" style="font-size: 5rem;"></i>
+                        </div>
+                        <div class="service-detail-text">
+                            <p>We create responsive, high-performance websites that work seamlessly across all devices. Our development process focuses on speed, security, and scalability.</p>
+                            <p>From simple business websites to complex e-commerce platforms, we use the latest technologies to build solutions that not only look great but also drive conversions and deliver measurable results.</p>
+                        </div>
+                    </div>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--primary);"></i> Responsive Design</h4>
+                            <p>Perfect display on all screen sizes from desktop to mobile.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--primary);"></i> E-commerce Solutions</h4>
+                            <p>Complete online stores with payment and inventory systems.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--primary);"></i> CMS Integration</h4>
+                            <p>Easy-to-use content management for updating your site.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--primary);"></i> SEO Optimization</h4>
+                            <p>Built with best practices to rank higher on search engines.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-detail">
+                    <h2>App Development</h2>
+                    <div class="service-detail-content">
+                        <div class="service-detail-text">
+                            <p>We build custom mobile applications for iOS and Android that deliver exceptional user experiences. Our apps are designed to engage users and provide real value.</p>
+                            <p>From concept to deployment, we handle the entire development lifecycle, ensuring your app meets the highest standards of quality, performance, and security.</p>
+                        </div>
+                        <div class="service-detail-img" style="background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));">
+                            <i class="fas fa-mobile-alt" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Native & Cross-Platform</h4>
+                            <p>Development for iOS, Android, or both with React Native.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--secondary);"></i> UI/UX Design</h4>
+                            <p>Intuitive interfaces designed for optimal user experience.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Backend Development</h4>
+                            <p>Robust server-side infrastructure to support your app.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Maintenance & Updates</h4>
+                            <p>Ongoing support to keep your app running smoothly.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-detail">
+                    <h2>Digital Marketing</h2>
+                    <div class="service-detail-content">
+                        <div class="service-detail-img" style="background: linear-gradient(135deg, var(--success), #34d399);">
+                            <i class="fas fa-chart-line" style="font-size: 5rem;"></i>
+                        </div>
+                        <div class="service-detail-text">
+                            <p>Our comprehensive digital marketing services help you reach the right audience and grow your online presence. We specialize in Meta and Google Ads campaigns that deliver measurable results.</p>
+                            <p>We analyze your target market, create compelling ad creatives, and continuously optimize campaigns to maximize your return on investment and drive sustainable growth.</p>
+                        </div>
+                    </div>
+                    <div class="service-features">
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--success);"></i> Meta Ads</h4>
+                            <p>Targeted advertising on Facebook and Instagram platforms.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--success);"></i> Google Ads</h4>
+                            <p>Search, display, and video advertising across Google network.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--success);"></i> Social Media Management</h4>
+                            <p>Complete management of your social media presence.</p>
+                        </div>
+                        <div class="service-feature">
+                            <h4><i class="fas fa-check-circle" style="color: var(--success);"></i> Analytics & Reporting</h4>
+                            <p>Detailed performance reports and ROI analysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio-page" class="page-container">
+        <section class="portfolio-hero">
+            <div class="container">
+                <h1>Our Portfolio</h1>
+                <p>Explore our recent projects and see how we've helped businesses transform their digital presence.</p>
+            </div>
+        </section>
+        
+        <section class="portfolio-showcase">
+            <div class="container">
+                <div class="portfolio-categories">
+                    <div class="category-btn active" data-category="all">All Projects</div>
+                    <div class="category-btn" data-category="web">Web Development</div>
+                    <div class="category-btn" data-category="app">App Development</div>
+                    <div class="category-btn" data-category="marketing">Digital Marketing</div>
+                </div>
+                
+                <div class="portfolio-items">
+                    <div class="portfolio-item" data-category="web">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, var(--primary), var(--primary-light));">
+                            <i class="fas fa-shopping-bag" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Fashion E-commerce Store</h3>
+                            <p>Complete online fashion retailer with advanced product filters, user reviews, wishlist, and secure checkout process.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">E-commerce</span>
+                                <span class="portfolio-tag">Web Development</span>
+                                <span class="portfolio-tag">UI/UX Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="app">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));">
+                            <i class="fas fa-heartbeat" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Health & Wellness App</h3>
+                            <p>Mobile application for meditation, sleep tracking, and mental wellness with personalized recommendations.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Mobile App</span>
+                                <span class="portfolio-tag">Health Tech</span>
+                                <span class="portfolio-tag">Wellness</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="web">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+                            <i class="fas fa-graduation-cap" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Online Learning Platform</h3>
+                            <p>Interactive e-learning platform with video courses, quizzes, progress tracking, and certification system.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Education</span>
+                                <span class="portfolio-tag">Web Development</span>
+                                <span class="portfolio-tag">E-learning</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="marketing">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, var(--success), #34d399);">
+                            <i class="fas fa-ad" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>SaaS Marketing Campaign</h3>
+                            <p>Digital marketing strategy for a SaaS company that increased trial sign-ups by 220% in 3 months.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Digital Marketing</span>
+                                <span class="portfolio-tag">SaaS</span>
+                                <span class="portfolio-tag">Lead Generation</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="app">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+                            <i class="fas fa-utensils" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Food Delivery App</h3>
+                            <p>Restaurant discovery and food delivery app with real-time tracking, reviews, and multiple payment options.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Mobile App</span>
+                                <span class="portfolio-tag">Food Delivery</span>
+                                <span class="portfolio-tag">Real-time Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="web">
+                        <div class="portfolio-img" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                            <i class="fas fa-briefcase" style="font-size: 4rem;"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Corporate Business Portal</h3>
+                            <p>Enterprise-level business management portal with CRM integration, analytics dashboard, and team collaboration tools.</p>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Corporate</span>
+                                <span class="portfolio-tag">Web Development</span>
+                                <span class="portfolio-tag">Business Tools</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-container">
+        <section class="about-hero">
+            <div class="container">
+                <h1>About Devcreates</h1>
+                <p>Learn more about our mission, values, and commitment to delivering exceptional digital solutions.</p>
+            </div>
+        </section>
+        
+        <section class="about-detail">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Founded with a vision to bridge the gap between businesses and technology, Devcreates has been at the forefront of digital innovation since 2018. What started as a small team of passionate developers has evolved into a full-service digital agency serving clients across multiple industries and geographies.</p>
+                        <p>We believe that technology should empower businesses, not complicate them. Our approach combines technical expertise with creative thinking to deliver solutions that are both innovative and practical.</p>
+                        
+                        <h2>Our Mission</h2>
+                        <p>To empower businesses with cutting-edge digital solutions that drive growth, enhance customer experiences, and create sustainable competitive advantages in an increasingly digital world.</p>
+                        
+                        <h2>Our Approach</h2>
+                        <div class="service-features" style="margin-top: 20px;">
+                            <div class="service-feature">
+                                <h4><i class="fas fa-lightbulb" style="color: var(--primary);"></i> Strategic Planning</h4>
+                                <p>We begin every project with thorough analysis and strategic planning to ensure alignment with your business goals.</p>
+                            </div>
+                            <div class="service-feature">
+                                <h4><i class="fas fa-cogs" style="color: var(--primary);"></i> Agile Development</h4>
+                                <p>We follow agile methodologies to deliver incremental value and adapt to changing requirements throughout the project.</p>
+                            </div>
+                            <div class="service-feature">
+                                <h4><i class="fas fa-handshake" style="color: var(--primary);"></i> Collaborative Partnership</h4>
+                                <p>We work closely with you at every stage, ensuring transparency and alignment with your vision and expectations.</p>
+                            </div>
+                            <div class="service-feature">
+                                <h4><i class="fas fa-chart-line" style="color: var(--primary);"></i> Results-Driven</h4>
+                                <p>We measure success by the tangible results our solutions deliver for your business, not just technical completion.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">5+</div>
+                            <p>Years of Excellence</p>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">150+</div>
+                            <p>Successful Projects</p>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <p>Satisfied Clients</p>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <p>Project Delivery Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mission-vision">
+            <div class="container">
+                <div class="mission-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To deliver exceptional digital solutions that transform businesses, empower innovation, and create lasting value for our clients through expertise, dedication, and forward-thinking approaches.</p>
+                </div>
+                <div class="vision-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To be the most trusted digital partner for businesses worldwide, recognized for our technical excellence, innovative solutions, and unwavering commitment to client success.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Career Page -->
+    <div id="career-page" class="page-container">
+        <section class="career-hero">
+            <div class="container">
+                <h1>Join Our Team</h1>
+                <p>Explore exciting career opportunities and grow with us in the dynamic world of digital technology.</p>
+            </div>
+        </section>
+        
+        <section class="career-opportunities">
+            <div class="container">
+                <h2>Current Openings</h2>
+                <div class="job-openings">
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3>Senior Web Developer</h3>
+                            <span class="job-type">Full-time</span>
+                        </div>
+                        <p>We're looking for an experienced web developer to lead our frontend development projects. You'll work with modern frameworks and collaborate with our design team to create exceptional user experiences.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">HTML5/CSS3</span>
+                            <span class="portfolio-tag">JavaScript</span>
+                            <span class="portfolio-tag">React.js</span>
+                            <span class="portfolio-tag">5+ years experience</span>
+                        </div>
+                        <a href="#" class="btn" data-page="contact" style="margin-top: 20px;">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </a>
+                    </div>
+                    
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3>Mobile App Developer</h3>
+                            <span class="job-type">Full-time</span>
+                        </div>
+                        <p>Join our app development team to create innovative mobile solutions for iOS and Android. You'll work on diverse projects from concept to deployment in a collaborative environment.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">React Native</span>
+                            <span class="portfolio-tag">iOS/Android</span>
+                            <span class="portfolio-tag">API Integration</span>
+                            <span class="portfolio-tag">3+ years experience</span>
+                        </div>
+                        <a href="#" class="btn" data-page="contact" style="margin-top: 20px;">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </a>
+                    </div>
+                    
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3>Digital Marketing Specialist</h3>
+                            <span class="job-type">Full-time</span>
+                        </div>
+                        <p>We need a digital marketing expert to manage Meta and Google Ads campaigns for our clients. You'll analyze performance, optimize strategies, and deliver measurable results.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Meta Ads</span>
+                            <span class="portfolio-tag">Google Ads</span>
+                            <span class="portfolio-tag">Analytics</span>
+                            <span class="portfolio-tag">2+ years experience</span>
+                        </div>
+                        <a href="#" class="btn" data-page="contact" style="margin-top: 20px;">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </a>
+                    </div>
+                    
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3>UI/UX Designer</h3>
+                            <span class="job-type">Contract</span>
+                        </div>
+                        <p>Create beautiful, intuitive designs for websites and mobile applications. You'll collaborate with developers and clients to transform ideas into engaging user experiences.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Figma</span>
+                            <span class="portfolio-tag">Adobe XD</span>
+                            <span class="portfolio-tag">Wireframing</span>
+                            <span class="portfolio-tag">Prototyping</span>
+                        </div>
+                        <a href="#" class="btn" data-page="contact" style="margin-top: 20px;">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="benefits">
+            <div class="container">
+                <h2>Why Work With Us?</h2>
+                <div class="service-cards">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Continuous Learning</h3>
+                        <p>Regular training, workshops, and conferences to help you stay ahead in the rapidly evolving tech industry.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Collaborative Culture</h3>
+                        <p>Work in a supportive, inclusive environment where your ideas are valued and collaboration is encouraged.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Work-Life Balance</h3>
+                        <p>Flexible working hours, remote work options, and generous time-off policies to support your wellbeing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-container">
+        <section class="contact-hero">
+            <div class="container">
+                <h1>Get In Touch</h1>
+                <p>Ready to transform your digital presence? Contact us today to discuss your project requirements.</p>
+            </div>
+        </section>
+        
+        <section class="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Let's Start Your Project</h2>
+                        <p>We're here to help you bring your digital vision to life. Whether you need a new website, mobile app, or digital marketing strategy, our team is ready to assist you.</p>
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Our Location</h4>
+                                    <p>Digital Hub, Tech Street</p>
+                                    <p>Mumbai, India 400001</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-phone-alt"></i>
+                                <div>
+                                    <h4>Call Us</h4>
+                                    <p>+91 77068 12180</p>
+                                    <p>Mon-Fri, 9:00 AM - 6:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Email Us</h4>
+                                    <p>devcreates3@gmail.com</p>
+                                    <p>himanshu2004.kush@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h2>Send a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mobile">Mobile No *</label>
+                                <input type="number" id="mobile" class="form-control" placeholder="+xx - 9559630596" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="inquiryType">Purpose of Contact *</label>
+                                <select id="inquiryType" class="form-control" required>
+                                    <option value="">Select an option</option>
+                                    <option value="service">Request a Service</option>
+                                    <option value="career">Career / Job Application</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="service">Service Interested In</label>
+                                <select id="service" class="form-control">
+                                    <option value="">Select a service</option>
+                                    <option value="website">Website Development</option>
+                                    <option value="app">App Development</option>
+                                    <option value="marketing">Digital Marketing</option>
+                                    <option value="design">UI/UX Design</option>
+                                    <option value="seo">SEO Services</option>
+                                    <option value="other">Other Services</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message / Project Details *</label>
+                                <textarea id="message" class="form-control" placeholder="Tell us about your project or your experience..." rows="5" required></textarea>
+                            </div>
+
+                            <!-- Hidden botcheck field for Web3Forms -->
+                            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                            <button type="submit" class="btn">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">D</div>
+                        <span>Devcreates</span>
+                    </div>
+                    <p>Your trusted partner for professional web development, mobile applications, and digital marketing solutions that drive business growth.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/himanshukus.hwahakoora"><i class="fab fa-facebook-f"></i></a>
+                        
+                        <a href="https://www.instagram.com/himanshukushwaha775/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/himanshu-kushwaha-671846259"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#" data-page="portfolio"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                        <li><a href="#" data-page="about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#" data-page="career"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                        <li><a href="#" data-page="contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Website Development</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> App Development</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Digital Marketing</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> UI/UX Design</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> SEO Optimization</a></li>
+                        <li><a href="#" data-page="services"><i class="fas fa-chevron-right"></i> Support & Maintenance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Digital Hub, Tech Street</li>
+                        <li><i class="fas fa-phone-alt"></i> +91 77068 12180</li>
+                        <li><i class="fas fa-envelope"></i> info@devcreates.com</li>
+                        <li><i class="fas fa-clock"></i> Mon - Fri: 9:00 AM - 6:00 PM</li>
+                    </ul>
+                    
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Devcreates. All Rights Reserved. | <a href="#" style="color: rgba(255, 255, 255, 0.7);">Privacy Policy</a> | <a href="#" style="color: rgba(255, 255, 255, 0.7);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Multi-page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all page containers
+            const pages = document.querySelectorAll('.page-container');
+            const navLinks = document.querySelectorAll('.nav-links a, .footer-links a, .hero-buttons a, .service-card a, .btn[data-page]');
+            
+            // Function to show a specific page
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                const activePage = document.getElementById(pageId);
+                if (activePage) {
+                    activePage.classList.add('active');
+                }
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId.replace('-page', '')) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Update URL hash
+                window.location.hash = pageId.replace('-page', '');
+                
+                // Close mobile menu if open
+                if (window.innerWidth <= 768) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    hamburger.querySelector('i').classList.remove('fa-times');
+                    hamburger.querySelector('i').classList.add('fa-bars');
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+                
+                // Scroll to top of page
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Add click event to all navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page') + '-page';
+                    if (pageId && pageId !== '-page') {
+                        showPage(pageId);
+                    }
+                });
+            });
+            
+            // Check URL hash on page load
+            function checkHash() {
+                const hash = window.location.hash.substring(1);
+                if (hash) {Form
+                    const pageId = hash + '-page';
+                    showPage(pageId);
+                } else {
+                    showPage('home-page');
+                }
+            }
+            
+            // Initial page load
+            checkHash();
+            
+            // Handle browser back/forward buttons
+            window.addEventListener('hashchange', checkHash);
+        });
+        
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+        
+        // Portfolio Filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            
+            if (categoryBtns.length > 0) {
+                categoryBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // Remove active class from all buttons
+                        categoryBtns.forEach(b => b.classList.remove('active'));
+                        
+                        // Add active class to clicked button
+                        this.classList.add('active');
+                        
+                        const category = this.getAttribute('data-category');
+                        
+                        // Show/hide portfolio items based on category
+                        portfolioItems.forEach(item => {
+                            if (category === 'all' || item.getAttribute('data-category') === category) {
+                                item.style.display = 'block';
+                                setTimeout(() => {
+                                    item.style.opacity = '1';
+                                    item.style.transform = 'translateY(0)';
+                                }, 10);
+                            } else {
+                                item.style.opacity = '0';
+                                item.style.transform = 'translateY(20px)';
+                                setTimeout(() => {
+                                    item.style.display = 'none';
+                                }, 300);
+                            }
+                        });
+                    });
+                });
+            }
+        });
+        
+        // Form submission handling with Web3Forms
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const mobile = document.getElementById('mobile').value;
+                const inquiryType = document.getElementById('inquiryType').value;
+                const service = document.getElementById('service')?.value || 'Not specified';
+                const message = document.getElementById('message').value;
+                
+                // Prepare data for Web3Forms
+                const formData = {
+                    access_key: '4fc566cf-0425-42bd-9cfe-5dc9184011e8',
+                    name: name,
+                    email: email,
+                    mobile: mobile,
+                    inquiry_type: inquiryType,
+                    service: service,
+                    message: message,
+                    subject: `New Contact Form Submission - ${inquiryType}`,
+                    from_name: 'Devcreates Website',
+                    botcheck: '' // Web3Forms anti-spam field
+                };
+                
+                // Show loading state
+                const originalButton = contactForm.querySelector('button[type="submit"]');
+                const originalText = originalButton.innerHTML;
+                
+                originalButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                originalButton.disabled = true;
+                
+                // Send data to Web3Forms
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(async (response) => {
+                    let json = await response.json();
+                    if (response.status === 200) {
+                        // Success
+                        originalButton.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                        originalButton.style.backgroundColor = 'var(--success)';
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Show success message
+                        alert(`Thank you ${name}! Your message has been sent successfully. We will contact you at ${email} within 24 hours.`);
+                    } else {
+                        // Error
+                        console.log(response);
+                        originalButton.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error!';
+                        originalButton.style.backgroundColor = '#ef4444';
+                        alert('Oops! Something went wrong. Please try again later or contact us directly.');
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+                    originalButton.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error!';
+                    originalButton.style.backgroundColor = '#ef4444';
+                    alert('Network error. Please check your connection and try again.');
+                })
+                .finally(() => {
+                    // Reset button after 5 seconds
+                    setTimeout(() => {
+                        originalButton.innerHTML = originalText;
+                        originalButton.style.backgroundColor = '';
+                        originalButton.disabled = false;
+                    }, 5000);
+                });
+            });
+        }
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // WhatsApp button functionality
+        document.querySelector('.whatsapp-btn').addEventListener('click', function(e) {
+            // This will open WhatsApp with your number (already configured in href)
+            // The link is set to open in a new tab
+            console.log('Opening WhatsApp chat...');
+        });
+        
+        // Support button functionality (call)
+        document.querySelector('.support-btn').addEventListener('click', function(e) {
+            // This will trigger a phone call (already configured in href)
+            console.log('Initiating phone call...');
+        });
+        
+        // Initialize page animations
+        window.addEventListener('load', function() {
+            // Add fade-in animation to elements on page load
+            const animatedElements = document.querySelectorAll('.service-card, .portfolio-item, .stat');
+            animatedElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+        });
+    </script>
+</body>
+</html>
